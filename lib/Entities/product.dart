@@ -1,13 +1,13 @@
-// lib/Entities/product.dart
+
 
 class Product {
-  // Thuộc tính
+
   int id;
   String name;
   String image;
   double price;
 
-  // Constructor
+
   Product({
     required this.id,
     required this.name,
@@ -15,7 +15,7 @@ class Product {
     required this.price,
   });
 
-  // Factory method: tạo Product từ JSON
+
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
       id: json['id'],
@@ -25,19 +25,19 @@ class Product {
     );
   }
 
-  // Danh sách tĩnh sản phẩm mặc định
+
   static List<Product> productList = [
     Product(id: 1, name: "Laptop", image: "laptop.png", price: 1500),
     Product(id: 2, name: "Smartphone", image: "phone.png", price: 800),
     Product(id: 3, name: "Headphones", image: "headphones.png", price: 200),
   ];
 
-  // Thêm sản phẩm
+
   static void add(Product product) {
     productList.add(product);
   }
 
-  // Chỉnh sửa sản phẩm theo id
+
   static void edit(Product updatedProduct) {
     for (int i = 0; i < productList.length; i++) {
       if (productList[i].id == updatedProduct.id) {
@@ -47,7 +47,7 @@ class Product {
     }
   }
 
-  // Tìm sản phẩm theo id (nullable)
+
   static Product? find(int id) {
     try {
       return productList.firstWhere((product) => product.id == id);
@@ -56,14 +56,14 @@ class Product {
     }
   }
 
-  // Tìm sản phẩm theo tên (search)
+
   static List<Product> search(String keyword) {
     return productList
         .where((product) => product.name.toLowerCase().contains(keyword.toLowerCase()))
         .toList();
   }
 
-  // Tăng giá 10% cho tất cả sản phẩm (sử dụng map declarative)
+  
   static void increasePrice() {
     productList = productList
         .map((product) => Product(
