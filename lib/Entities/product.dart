@@ -1,10 +1,13 @@
+// lib/Entities/product.dart
+
 class Product {
-  final int id;
-  final String name;
-  final String image;
-  final double price;
+  // Thuộc tính
+  int id;
+  String name;
+  String image;
+  double price;
 
-
+  // Constructor
   Product({
     required this.id,
     required this.name,
@@ -12,44 +15,68 @@ class Product {
     required this.price,
   });
 
-
+  // Factory method: tạo Product từ JSON
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id:    json['id'],
-      name:  json['name'],
+      id: json['id'],
+      name: json['name'],
       image: json['image'],
-      price: json['price'].toDouble(),
+      price: (json['price'] as num).toDouble(),
     );
   }
 
+  // Danh sách tĩnh sản phẩm mặc định
+  static List<Product> productList = [
+    Product(id: 1, name: "Laptop", image: "laptop.png", price: 1500),
+    Product(id: 2, name: "Smartphone", image: "phone.png", price: 800),
+    Product(id: 3, name: "Headphones", image: "headphones.png", price: 200),
+  ];
 
-  Product copyWith({int? id, String? name, String? image, double? price}) {
-    return Product(
-      id:    id    ?? this.id,
-      name:  name  ?? this.name,
-      image: image ?? this.image,
-      price: price ?? this.price,
-    );
+  // Thêm sản phẩm
+  static void add(Product product) {
+    productList.add(product);
   }
 
+  // Chỉnh sửa sản phẩm theo id
+  static void edit(Product updatedProduct) {
+    for (int i = 0; i < productList.length; i++) {
+      if (productList[i].id == updatedProduct.id) {
+        productList[i] = updatedProduct;
+        break;
+      }
+    }
+  }
 
-  Map<String, dynamic> toJson() => {
-    'id':    id,
-    'name':  name,
-    'image': image,
-    'price': price,
-  };
+  // Tìm sản phẩm theo id (nullable)
+  static Product? find(int id) {
+    try {
+      return productList.firstWhere((product) => product.id == id);
+    } catch (e) {
+      return null;
+    }
+  }
 
+  // Tìm sản phẩm theo tên (search)
+  static List<Product> search(String keyword) {
+    return productList
+        .where((product) => product.name.toLowerCase().contains(keyword.toLowerCase()))
+        .toList();
+  }
+
+  // Tăng giá 10% cho tất cả sản phẩm (sử dụng map declarative)
+  static void increasePrice() {
+    productList = productList
+        .map((product) => Product(
+      id: product.id,
+      name: product.name,
+      image: product.image,
+      price: product.price * 1.10,
+    ))
+        .toList();
+  }
 
   @override
-  String toString() =>
-      'Product(id: $id, name: $name, image: $image, price: ${price.toStringAsFixed(0)})';
-
-  static List<Product> productList = [
-    Product(id: 1, name: 'Laptop Dell',       image: 'dell.png',     price: 15000000),
-    Product(id: 2, name: 'iPhone 15',          image: 'iphone.png',   price: 25000000),
-    Product(id: 3, name: 'Samsung Galaxy',     image: 'samsung.png',  price: 12000000),
-    Product(id: 4, name: 'Tai nghe Sony',      image: 'sony.png',     price: 2500000),
-    Product(id: 5, name: 'Bàn phím Logitech',  image: 'logitech.png', price: 800000),
-  ];
+  String toString() {
+    return 'Product(id: $id, name: $name, image: $image, price: $price)';
+  }
 }
